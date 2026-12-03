@@ -74,7 +74,8 @@
 @media(max-width:520px){.showcase-gallery{gap:7px}.showcase-frame{padding:5px;border-radius:12px}.showcase-frame figcaption{font-size:10px;padding:8px 3px 3px}.showcase-frame figcaption small{font-size:9px}.showcase-journal{grid-template-columns:1fr;gap:16px}}
 
 
-    </style>
+    .showcase-gallery--ict{grid-template-columns:repeat(3,minmax(0,1fr))}.showcase-gallery--ict .showcase-image{aspect-ratio:3/4}.showcase-gallery--ict .showcase-frame a{display:block}.showcase-gallery--ict .showcase-frame figcaption{overflow-wrap:break-word}@media(max-width:960px),(hover:none) and (pointer:coarse){.showcase-gallery--ict{grid-template-columns:1fr}.showcase-gallery--ict .showcase-image{aspect-ratio:auto;max-height:none}.showcase-gallery--ict .showcase-frame figcaption{font-size:14px}.showcase-gallery--ict .showcase-frame figcaption small{font-size:11px}}
+</style>
     <link rel="stylesheet" href="./institutional.css">
 </head>
 <body class="bg-navy text-white font-sans antialiased min-h-screen flex flex-col">
@@ -175,8 +176,7 @@
                     <p class="text-muted mb-6 leading-relaxed">
                         Gongola Terminal is our dedicated ICT analysis workspace. Map buy-side and sell-side liquidity, identify order blocks and fair value gaps, track market structure, and inspect entry, stop-loss and risk-to-reward scenarios. Directional filters reduce chart clutter, while integrated macro briefings provide market context.
                     </p>
-                    <a href="https://gongolaictbot.vercel.app/terminal" class="inline-flex items-center justify-center px-7 py-3 mb-7 bg-tech text-navy font-bold rounded-lg hover:brightness-110 transition-all">Open Gongola Terminal ↗</a>
-                    <p class="mb-6"><a href="./ict-machine/" class="text-tech font-semibold underline underline-offset-4">Explore the ICT Machine and see a gold chart example →</a></p>
+                    <a href="./ict-machine/" class="inline-flex items-center justify-center px-7 py-3 mb-7 bg-tech text-navy font-bold rounded-lg hover:brightness-110 transition-all">Explore the ICT Machine ↗</a>
                     <div class="grid grid-cols-2 gap-4 mb-8">
                         <div class="flex items-center gap-2 text-sm text-white"><span class="w-1.5 h-1.5 rounded-full bg-tech"></span> Liquidity Tracking</div>
                         <div class="flex items-center gap-2 text-sm text-white"><span class="w-1.5 h-1.5 rounded-full bg-tech"></span> Order Blocks</div>
@@ -189,7 +189,7 @@
                         <strong class="text-white">Five markets. Three timeframes.</strong> Gold (XAUUSD), Bitcoin (BTCUSD), Euro (EURUSD), US Dollar / Canadian Dollar (USDCAD), and British Pound / Japanese Yen (GBPJPY). 5M, 15M and 1H completed provider candles.
                     </div>
                 </div>
-                <div><div class="showcase-gallery"><figure class="showcase-frame"><img class="showcase-image" src="https://gongolaictbot.vercel.app/api/charts?mode=images&category=development&id=bbf4e97e-cbcd-4deb-a3c9-78610c262d58" alt="Actual Gongola Terminal gold chart with native ICT overlays." loading="lazy"><figcaption>GOLD · XAUUSD<small>15M · 25 Nov 2026</small></figcaption></figure><figure class="showcase-frame"><img class="showcase-image" src="https://gongolaictbot.vercel.app/api/charts?mode=images&category=development&id=3d644287-452f-40f2-93d9-9a0512b91fdc" alt="Actual Gongola Terminal Bitcoin chart with native ICT overlays." loading="lazy"><figcaption>BITCOIN · BTCUSD<small>15M · 25 Nov 2026</small></figcaption></figure></div><p class="showcase-caption">Actual workspace captures, 25 November 2026 · Historical chart snapshots, not current quotes.</p></div>
+                <div><div class="showcase-gallery showcase-gallery--ict"><figure class="showcase-frame"><a href="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=e9bb6848-e13b-4a25-a73c-2231151daa50" target="_blank" rel="noopener" aria-label="Open full Gold chart"><img class="showcase-image" src="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=e9bb6848-e13b-4a25-a73c-2231151daa50" alt="Gold historical Gongola Terminal chart with ICT Machine overlays" loading="lazy"></a><figcaption>Gold<small>XAUUSD / 5M · Historical</small></figcaption></figure><figure class="showcase-frame"><a href="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=ec2f26b0-4e48-4863-9cde-5b876d5fe24a" target="_blank" rel="noopener" aria-label="Open full Bitcoin chart"><img class="showcase-image" src="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=ec2f26b0-4e48-4863-9cde-5b876d5fe24a" alt="Bitcoin historical Gongola Terminal chart with ICT Machine overlays" loading="lazy"></a><figcaption>Bitcoin<small>BTCUSD / 5M · Historical</small></figcaption></figure><figure class="showcase-frame"><a href="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=8cbd1386-1aae-45c2-88c6-5336395c7212" target="_blank" rel="noopener" aria-label="Open full Euro / U.S. dollar chart"><img class="showcase-image" src="https://gongolaictbot.vercel.app/api/charts?mode=images&amp;category=development&amp;id=8cbd1386-1aae-45c2-88c6-5336395c7212" alt="Euro / U.S. dollar historical Gongola Terminal chart with ICT Machine overlays" loading="lazy"></a><figcaption>Euro / U.S. dollar<small>EURUSD / 15M · Historical</small></figcaption></figure></div><p class="showcase-caption">Actual Gongola chart exports. Tap an image to open the full chart.</p></div>
             </div>
         </div>
     </section>
