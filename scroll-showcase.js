@@ -5,7 +5,7 @@
   const states=[];
   let pending=false;
   const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
-  const topOffset=()=>{const nav=document.querySelector('.hub-nav');return nav?Math.ceil(nav.getBoundingClientRect().height)+8:12};
+  const topOffset=()=>{const nav=document.querySelector('.hub-nav');return nav?Math.ceil(nav.getBoundingClientRect().height):0};
   function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
   function update(){
     pending=false;
@@ -20,10 +20,14 @@
   function size(s){
     s.top=topOffset();
     s.outer.style.setProperty('--g-scroll-top',s.top+'px');
-    s.pin.style.minHeight='0px';
-    const h=Math.ceil(s.pin.getBoundingClientRect().height);
-    s.step=Math.max(240,Math.round(innerHeight*.58));
-    s.outer.style.height=(h+s.step*(s.count-1))+'px';
+    const viewport=Math.min(window.innerHeight,document.documentElement.clientHeight||window.innerHeight,window.visualViewport?.height||window.innerHeight);
+    const h=Math.max(1,Math.floor(viewport-s.top));
+    s.outer.style.setProperty('--g-scroll-height',h+'px');
+    s.outer.style.setProperty('--g-chart-height',Math.max(60,Math.min(580,h-(s.product?175:95)))+'px');
+    s.step=Math.max(220,Math.round(h*.85));
+    // Sticky end is exactly the outer height minus the stage height.
+    // Reserve a final half-step to show the last complete card before release.
+    s.outer.style.height=(h+s.step*(s.count-1)+Math.round(s.step*.5))+'px';
     schedule();
   }
   function mount(track,concepts){
@@ -34,19 +38,30 @@
     progress.className='g-scroll-progress';progress.setAttribute('aria-hidden','true');
     progress.innerHTML='<span>'+(concepts?'Market structure':'Chart showcase')+'</span><span class="g-scroll-progress-line"><i class="g-scroll-progress-fill"></i></span><span class="g-scroll-number"></span>';
     track.before(outer);outer.append(pin);pin.append(track,progress);track.classList.add('g-scroll-track');
-    const s={outer,pin,track,count:children.length,number:progress.querySelector('.g-scroll-number'),fill:progress.querySelector('.g-scroll-progress-fill'),top:0,step:1};
+    const s={outer,pin,track,product:track.classList.contains('markets'),count:children.length,number:progress.querySelector('.g-scroll-number'),fill:progress.querySelector('.g-scroll-progress-fill'),top:0,step:1};
     states.push(s);size(s);
-    if('ResizeObserver' in window){const ro=new ResizeObserver(()=>size(s));ro.observe(track)}
+    if('ResizeObserver' in window){const ro=new ResizeObserver(()=>size(s));ro.observe(track);s.observer=ro}
     let x=0,y=0,touch=false;
     pin.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;touch=true;x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
-    pin.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;touch=false;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.35)return;const p=clamp(Math.round((s.top-outer.getBoundingClientRect().top)/s.step)+(dx<0?1:-1),0,s.count-1);window.scrollTo({top:window.scrollY+outer.getBoundingClientRect().top-s.top+p*s.step,behavior:'smooth'})},{passive:true});
+    pin.addEventListener('touchend',e=>{if(!touch||!e.changedTouches.length)return;touch=false;const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<45||Math.abs(dx)<Math.abs(dy)*1.35)return;if(Math.abs(pin.getBoundingClientRect().top-s.top)>3)return;const p=clamp(Math.round((s.top-outer.getBoundingClientRect().top)/s.step)+(dx<0?1:-1),0,s.count-1);window.scrollTo({top:window.scrollY+outer.getBoundingClientRect().top-s.top+p*s.step,behavior:'smooth'})},{passive:true});
     pin.addEventListener('touchcancel',()=>{touch=false},{passive:true});
     track.addEventListener('focusin',e=>{const index=children.findIndex(c=>c.contains(e.target));if(index<0)return;const current=clamp(Math.round((s.top-outer.getBoundingClientRect().top)/s.step),0,s.count-1);if(index!==current){window.scrollTo({top:window.scrollY+outer.getBoundingClientRect().top-s.top+index*s.step,behavior:'auto'});schedule()}});
+  }
+  // Make the hub gallery its own full-width chapter, not a moving side column.
+  const hubGallery=document.querySelector('.showcase-gallery--ict');
+  if(hubGallery){
+    const chapter=hubGallery.parentElement,grid=chapter.parentElement;
+    if(grid?.classList.contains('grid')){
+      grid.classList.add('g-scroll-intro');
+      chapter.classList.add('g-scroll-chapter');
+      grid.after(chapter);
+    }
   }
   document.querySelectorAll('.showcase-gallery--ict,#examples .markets').forEach(t=>mount(t,false));
   const concepts=document.querySelector('#research > .grid');if(concepts)mount(concepts,true);
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',()=>states.forEach(size),{passive:true});
-  reduced.addEventListener?.('change',()=>{if(reduced.matches){for(const s of states){s.outer.before(s.track);s.track.classList.remove('g-scroll-track');s.track.style.transform='';s.outer.remove()}states.length=0}});
+  window.visualViewport?.addEventListener('resize',()=>states.forEach(size),{passive:true});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches){for(const s of states){s.observer?.disconnect();s.outer.before(s.track);s.track.classList.remove('g-scroll-track');s.track.style.transform='';s.outer.remove()}states.length=0}});
   schedule();
 })();
