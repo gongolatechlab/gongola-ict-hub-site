@@ -1,14 +1,19 @@
-/* Scroll-driven showcase; normal document scroll remains available. */
-.g-scroll-ready{position:relative}
-.g-scroll-pin{position:sticky;top:var(--g-scroll-top,84px);overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.g-scroll-ready .g-scroll-track{display:flex!important;grid-template-columns:none!important;align-items:stretch!important;gap:0!important;will-change:transform;transition:none!important}
+/* Viewport-pinned horizontal chapters; native vertical scroll drives progress. */
+.g-scroll-ready{position:relative;display:block;width:100%;min-width:0;max-width:100%;overflow:visible!important;align-self:stretch}
+.g-scroll-pin{position:sticky;top:var(--g-scroll-top,0px);height:var(--g-scroll-height,75vh);width:100%;min-width:0;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:12px;isolation:isolate;background:#091923;padding:12px 0;touch-action:pan-y pinch-zoom}
+.g-scroll-ready .g-scroll-track{display:flex!important;flex:0 1 auto;width:100%!important;min-width:0;grid-template-columns:none!important;align-items:stretch!important;gap:0!important;will-change:transform;transition:none!important;margin:0!important}
 .g-scroll-ready .g-scroll-track>*{flex:0 0 100%;width:100%;min-width:0;margin:0!important;box-sizing:border-box}
-.g-scroll-ready .showcase-frame .showcase-image,.g-scroll-ready .plot img{display:block;width:100%;height:min(54vh,540px)!important;max-height:none!important;object-fit:contain;aspect-ratio:auto!important}
-.g-scroll-ready.g-concepts .g-scroll-track>a{display:flex;flex-direction:column;justify-content:center;min-height:clamp(180px,36vh,340px);padding:clamp(24px,6vw,64px)}
+.g-scroll-ready .showcase-frame .showcase-image,.g-scroll-ready .plot img{display:block;width:100%;height:var(--g-chart-height,50vh)!important;max-height:none!important;object-fit:contain;aspect-ratio:auto!important}
+.g-scroll-ready .showcase-frame{padding:8px}
+.g-scroll-ready .instrument-head,.g-scroll-ready .instrument-note{padding:8px 12px}
+.g-scroll-ready.g-concepts .g-scroll-track>a{display:flex;flex-direction:column;justify-content:center;min-height:min(50vh,340px);padding:clamp(18px,5vw,60px)}
 .g-scroll-ready.g-concepts h3{font-size:clamp(23px,4vw,38px);line-height:1.2}
 .g-scroll-ready.g-concepts p{font-size:clamp(15px,2vw,20px);line-height:1.65;max-width:55ch}
-.g-scroll-progress{display:flex;align-items:center;gap:8px;color:#bda678;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.g-scroll-progress{display:flex;align-items:center;gap:8px;padding:0 12px;flex:0 0 auto;color:#bda678;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .g-scroll-progress-line{height:2px;background:#344750;flex:1;overflow:hidden}
 .g-scroll-progress-fill{display:block;height:100%;background:#d5b477;transform-origin:left;transform:scaleX(0)}
-@media(max-width:767px){.g-scroll-pin{gap:8px}.g-scroll-ready .showcase-frame .showcase-image,.g-scroll-ready .plot img{height:min(49vh,440px)!important}}
-@media(prefers-reduced-motion:reduce){.g-scroll-ready{height:auto!important}.g-scroll-pin{position:static!important;min-height:0!important;overflow:visible}.g-scroll-ready .g-scroll-track{display:grid!important;transform:none!important;gap:12px!important}.g-scroll-progress{display:none}}
+.g-scroll-chapter{width:100%;min-width:0;margin-top:24px}
+.g-scroll-intro{grid-template-columns:minmax(0,1fr)!important}
+@media(max-width:767px){.g-scroll-pin{gap:8px;padding-block:8px}.g-scroll-ready .showcase-frame figcaption{font-size:13px}.g-scroll-ready .instrument-note p{font-size:12px}}
+@media(max-height:480px){.g-scroll-ready.g-concepts .g-scroll-track>a{min-height:0;padding:16px}.g-scroll-ready.g-concepts h3{font-size:21px}.g-scroll-ready.g-concepts p{font-size:14px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){.g-scroll-ready{height:auto!important}.g-scroll-pin{position:static!important;height:auto!important;overflow:visible}.g-scroll-ready .g-scroll-track{display:grid!important;transform:none!important;gap:12px!important}.g-scroll-progress{display:none}}
