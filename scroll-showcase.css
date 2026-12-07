@@ -17,3 +17,21 @@
 @media(max-width:767px){.g-scroll-pin{gap:8px;padding-block:8px}.g-scroll-ready .showcase-frame figcaption{font-size:13px}.g-scroll-ready .instrument-note p{font-size:12px}}
 @media(max-height:480px){.g-scroll-ready.g-concepts .g-scroll-track>a{min-height:0;padding:16px}.g-scroll-ready.g-concepts h3{font-size:21px}.g-scroll-ready.g-concepts p{font-size:14px;line-height:1.4}}
 @media(prefers-reduced-motion:reduce){.g-scroll-ready{height:auto!important}.g-scroll-pin{position:static!important;height:auto!important;overflow:visible}.g-scroll-ready .g-scroll-track{display:grid!important;transform:none!important;gap:12px!important}.g-scroll-progress{display:none}}
+
+/* Clip inside the sticky stage, never on a sticky ancestor. Keep the document at device width. */
+html{overflow-x:hidden;max-width:100%}
+body{width:100%;min-width:0;max-width:100%;margin-inline:0}
+body>header,body>nav,body>section,body>footer,body>main{min-width:0;max-width:100%;box-sizing:border-box}
+body>section.max-w-6xl{width:100%;max-width:72rem}
+.g-scroll-intro,.g-scroll-chapter,.g-scroll-ready,.g-scroll-pin{min-width:0;max-width:100%;box-sizing:border-box}
+.g-scroll-ready .g-scroll-track{position:relative;display:block!important;flex:1 1 0;min-height:0;overflow:hidden;will-change:auto!important;transform:none!important}
+.g-scroll-ready .g-scroll-track>*{position:absolute;inset:0;width:100%;height:100%;max-width:100%;min-width:0;overflow:hidden;will-change:transform;transition:none!important}
+.g-scroll-ready .showcase-frame{display:flex;flex-direction:column;justify-content:center}
+.g-scroll-ready .showcase-frame>a{display:flex;align-items:center;justify-content:center;min-height:0;flex:1 1 auto}
+.g-scroll-ready .showcase-frame .showcase-image{max-height:100%!important}
+.g-scroll-ready .instrument{display:flex;flex-direction:column}
+.g-scroll-ready .instrument .plot{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.g-scroll-ready .instrument .plot img{max-height:100%!important}
+.g-scroll-ready .instrument-head,.g-scroll-ready .instrument-note{flex:0 0 auto}
+@supports (overflow:clip){html{overflow-x:clip}}
+@media(prefers-reduced-motion:reduce){.g-scroll-ready .g-scroll-track{overflow:visible;display:grid!important}.g-scroll-ready .g-scroll-track>*{position:static;height:auto;transform:none!important;visibility:visible!important;overflow:visible}}
