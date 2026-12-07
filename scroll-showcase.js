@@ -12,7 +12,11 @@
     for(const s of states){
       const y=s.outer.getBoundingClientRect().top;
       const p=clamp((s.top-y)/s.step,0,s.count-1);
-      s.track.style.transform='translate3d('+(-p*100)+'%,0,0)';
+      s.children.forEach((child,i)=>{
+        const delta=i-p;
+        child.style.transform='translate3d('+(clamp(delta,-1,1)*100)+'%,0,0)';
+        child.style.visibility='visible';
+      });
       s.number.textContent=String(Math.round(p)+1).padStart(2,'0')+' / '+String(s.count).padStart(2,'0');
       s.fill.style.transform='scaleX('+p/(s.count-1)+')';
     }
@@ -38,7 +42,7 @@
     progress.className='g-scroll-progress';progress.setAttribute('aria-hidden','true');
     progress.innerHTML='<span>'+(concepts?'Market structure':'Chart showcase')+'</span><span class="g-scroll-progress-line"><i class="g-scroll-progress-fill"></i></span><span class="g-scroll-number"></span>';
     track.before(outer);outer.append(pin);pin.append(track,progress);track.classList.add('g-scroll-track');
-    const s={outer,pin,track,product:track.classList.contains('markets'),count:children.length,number:progress.querySelector('.g-scroll-number'),fill:progress.querySelector('.g-scroll-progress-fill'),top:0,step:1};
+    const s={outer,pin,track,children,product:track.classList.contains('markets'),count:children.length,number:progress.querySelector('.g-scroll-number'),fill:progress.querySelector('.g-scroll-progress-fill'),top:0,step:1};
     states.push(s);size(s);
     if('ResizeObserver' in window){const ro=new ResizeObserver(()=>size(s));ro.observe(track);s.observer=ro}
     let x=0,y=0,touch=false;
@@ -62,6 +66,6 @@
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',()=>states.forEach(size),{passive:true});
   window.visualViewport?.addEventListener('resize',()=>states.forEach(size),{passive:true});
-  reduced.addEventListener?.('change',()=>{if(reduced.matches){for(const s of states){s.observer?.disconnect();s.outer.before(s.track);s.track.classList.remove('g-scroll-track');s.track.style.transform='';s.outer.remove()}states.length=0}});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches){for(const s of states){s.observer?.disconnect();s.outer.before(s.track);s.track.classList.remove('g-scroll-track');s.track.style.transform='';s.children.forEach(c=>{c.style.transform='';c.style.visibility=''});s.outer.remove()}states.length=0}});
   schedule();
 })();
