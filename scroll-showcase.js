@@ -27,8 +27,8 @@
     const viewport=Math.min(window.innerHeight,document.documentElement.clientHeight||window.innerHeight,window.visualViewport?.height||window.innerHeight);
     const h=Math.max(1,Math.floor(viewport-s.top));
     s.outer.style.setProperty('--g-scroll-height',h+'px');
-    s.outer.style.setProperty('--g-chart-height',Math.max(60,Math.min(580,h-(s.product?175:95)))+'px');
-    s.step=Math.max(220,Math.round(h*.85));
+    s.outer.style.setProperty('--g-chart-height',Math.max(60,h-(s.product?175:95))+'px');
+    s.step=Math.max(220,Math.round(h*.65));
     // Sticky end is exactly the outer height minus the stage height.
     // Reserve a final half-step to show the last complete card before release.
     s.outer.style.height=(h+s.step*(s.count-1)+Math.round(s.step*.5))+'px';
@@ -62,10 +62,32 @@
     }
   }
   document.querySelectorAll('.showcase-gallery--ict,#examples .markets').forEach(t=>mount(t,false));
-  const concepts=document.querySelector('#research > .grid');if(concepts)mount(concepts,true);
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',()=>states.forEach(size),{passive:true});
   window.visualViewport?.addEventListener('resize',()=>states.forEach(size),{passive:true});
   reduced.addEventListener?.('change',()=>{if(reduced.matches){for(const s of states){s.observer?.disconnect();s.outer.before(s.track);s.track.classList.remove('g-scroll-track');s.track.style.transform='';s.children.forEach(c=>{c.style.transform='';c.style.visibility=''});s.outer.remove()}states.length=0}});
   schedule();
+})();
+/* Reuse the public glossary image catalog, with a compact text/link fallback. */
+(() => {
+  const base='https://gongolaictbot.vercel.app/api/charts';
+  for(const card of document.querySelectorAll('.g-concept-card[data-concept]')){
+    const category='ict-'+card.dataset.concept;
+    const visual=card.querySelector('[data-concept-image]');
+    if(!visual)continue;
+    const url=new URL(base);
+    url.search=new URLSearchParams({mode:'images',category,catalog:'1'});
+    fetch(url,{credentials:'omit',cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Catalog unavailable');return r.json()}).then(data=>{
+      if(data.status!=='ok'||!Array.isArray(data.items))return;
+      const item=data.items.find(x=>typeof x.id==='string'&&/^[a-f0-9-]{36}$/i.test(x.id));
+      if(!item)return;
+      const img=document.createElement('img');
+      img.alt=card.querySelector('h3').textContent+' | Gongola ICT Machine chart example';
+      img.decoding='async';
+      const src=new URL(base);
+      src.search=new URLSearchParams({mode:'images',category,id:item.id});
+      img.addEventListener('load',()=>{visual.append(img);card.classList.add('g-has-image')},{once:true});
+      img.src=src.href;
+    }).catch(()=>{/* Keep the original glossary link usable. */});
+  }
 })();
