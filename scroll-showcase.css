@@ -35,3 +35,32 @@ body>section.max-w-6xl{width:100%;max-width:72rem}
 .g-scroll-ready .instrument-head,.g-scroll-ready .instrument-note{flex:0 0 auto}
 @supports (overflow:clip){html{overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){.g-scroll-ready .g-scroll-track{overflow:visible;display:grid!important}.g-scroll-ready .g-scroll-track>*{position:static;height:auto;transform:none!important;visibility:visible!important;overflow:visible}}
+
+/* Keep images and captions together. Use available stage area rather than a fixed 580px cap. */
+.g-scroll-ready .showcase-frame{justify-content:center;align-items:center}
+.g-scroll-ready .showcase-frame>a{width:100%;max-height:calc(100% - 52px);flex:0 1 auto}
+.g-scroll-ready .showcase-frame .showcase-image,.g-scroll-ready .instrument .plot img{width:100%;height:auto!important;max-height:var(--g-chart-height,65vh)!important;object-fit:contain}
+.g-scroll-ready .showcase-frame figcaption{width:100%;max-width:680px;flex:0 0 auto;padding:10px 8px}
+.g-scroll-ready .instrument{justify-content:center;background:#10171e}
+.g-scroll-ready .instrument .plot{flex:0 1 auto;width:100%;max-height:var(--g-chart-height,65vh)}
+.g-scroll-ready .instrument-head,.g-scroll-ready .instrument-note{width:100%}
+.g-scroll-ready .instrument-note{margin-top:0}
+.g-concept-heading{text-align:center;max-width:680px;margin:0 auto 24px}
+.g-concept-heading>p:first-child{font-size:11px;letter-spacing:.16em;font-weight:700;color:#c9a66b}
+.g-concept-heading h2{font-size:clamp(27px,4vw,40px);font-weight:750;margin:8px 0}
+.g-concept-heading>p:last-child{color:#9bb2be;font-size:14px}
+.g-concept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.g-concept-card{display:flex;flex-direction:column;min-width:0;border-radius:12px;overflow:hidden;text-decoration:none;background:#0a202b!important;border:1px solid #3e5b66!important}
+.g-concept-visual{display:none;position:relative;aspect-ratio:4/3;background:#09131e;overflow:hidden}
+.g-concept-card.g-has-image .g-concept-visual{display:block}
+.g-concept-visual img{width:100%;height:100%;object-fit:contain;display:block}
+.g-concept-index{position:absolute;top:7px;left:8px;color:#e0c080;background:#08131de8;padding:4px 7px;font-size:10px;letter-spacing:.05em;border-radius:4px}
+.g-concept-placeholder{display:none}
+.g-concept-copy{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.g-concept-copy h3{font-size:18px;font-weight:750;color:#26c6a2;line-height:1.25}
+.g-concept-copy p{font-size:14px;color:#9bb2be;line-height:1.55}
+.g-concept-copy>span{font-size:12px;color:#c9a66b;margin-top:auto;padding-top:6px}
+.g-glossary-link{display:block;width:max-content;max-width:100%;margin:20px auto 0;padding:10px 15px;border-radius:7px;color:#c9a66b;text-align:center;font-size:14px}
+@media(max-width:850px){.g-concept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.g-concept-grid{grid-template-columns:minmax(0,1fr);gap:10px}.g-concept-copy{padding:15px}.g-concept-visual{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){.g-scroll-ready .showcase-frame>a,.g-scroll-ready .instrument .plot{max-height:none}.g-scroll-ready .showcase-frame .showcase-image,.g-scroll-ready .instrument .plot img{max-height:none!important}}
